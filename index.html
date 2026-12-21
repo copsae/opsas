@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opsas - Diaporama accessible en une page défilable</title>
+
+	<link rel="stylesheet" href="assets/css/normalize.css">
+	<link rel="stylesheet" href="assets/css/opsas.css">
+	<!-- <link rel="stylesheet" href="assets/themes/autumn/css/autumn.css"> -->
+	<script src="assets/js/opsas.js"></script>
+</head>
+<body>
+
+	<main role="main">
+		<section class="slide">
+			<div class="slide-content slide-content--first">
+				<header class="slide-header">
+					<h1 class="slide-heading">Opsas - Diaporama accessible en une page défilable</h1>
+				</header>
+
+				<p>En anglais <i lang="en">One page scrollable accessible slideshow</i> (pour le jour où il sera multilingue)</p>
+
+				<p>Créé humainement par Julie Moynat, <a href="https://www.copsae.fr/">Copsaé</a>.</p>
+			</div><!-- .slide-content -->
+		</section>
+
+		<section class="slide">
+			<div class="slide-content">
+				<header class="slide-header">
+					<h2 class="slide-heading">Qu’est-ce que c’est que cet outil de diaporama ?</h2>
+				</header>
+
+				<p>Ce diaporama simpliste a été conçu dans le but d’être accessible aux personnes handicapées facilement, d’être correctement consultable sur un mobile, et de ne pas avoir à faire une version alternative accessible d’un diaporama.</p>
+				<p>Une <strong>démonstration est disponible sur <a href="https://opsas.copsae.fr">opsas.copsae.fr</a></strong>.</p>
+			</div><!-- .slide-content -->
+		</section>
+
+		<section class="slide">
+			<div class="slide-content">
+				<header class="slide-header">
+					<h2 class="slide-heading">Explication du fonctionnement</h2>
+				</header>
+
+				<ul>
+					<li>On fait <strong>défiler comme une page web normale : du haut vers le bas.</strong> Pas de navigation horizontale avec les flèches gauche/droite du clavier ;</li>
+					<li><strong>Bouton « Mode présentation »</strong> pour afficher les sections (diapositives) au minimum à 100% de la hauteur de l’écran ;</li>
+					<li>On peut mettre plus de contenu que la hauteur de l’écran : si ça ne rentre pas, il suffit de faire défiler la page ;</li>
+					<li><strong>Changement de diapositive en faisant défiler la page.</strong>  Pour caler la diapositive à l’écran : cliquer sur le titre à la souris et sur l’ancre à côté du titre au clavier ;</li>
+					<li><strong>Possible de faire facilement un lien vers une diapositive</strong> ;</li>
+					<li>S’adapte facilement à la taille de l’écran : <strong><i lang="en">responsive</i></strong>.</li>
+				</ul>
+			</div><!-- .slide-content -->
+		</section>
+
+		<section class="slide">
+			<div class="slide-content slide-content--title">
+				<header class="slide-header">
+					<h2 class="slide-heading">Fonctionnalités</h2>
+				</header>
+				<p>Des petites fonctionnalités construites automatiquement en JS et un usage de fonctionnalités natives ou tierces selon vos besoins.</p>
+			</div><!-- .slide-content -->
+
+			<section class="slide">
+				<div class="slide-content">
+					<header class="slide-header">
+						<h3 class="slide-heading">Fonctionnalités construites automatiquement en JS</h3>
+					</header>
+
+					<ul>
+						<li><strong>Le bouton poussoir « Mode présentation »</strong> est ajouté dynamiquement et son état (pressé ou non) est géré automatiquement ;</li>
+						<li>Chaque diapositive est une <strong><code>section</code> HTML. Un nom accessible</strong> leur est automatiquement attribué. Il ne faut donc pas leur en donner un manuellement ;</li>
+						<li><strong>Chaque diapositive a un identifiant unique attribué automatiquement</strong> afin de pouvoir ajouter, <strong>automatiquement, le lien vers cette ancre dans chaque en-tête de diapositive</strong>, juste après le titre ;</li>
+						<li>Chaque diapositive dispose d’un <strong>numéro rapporté au nombre total de diapositives</strong>. Il est ajouté automatiquement dans un pied de section.</li>
+					</ul>
+				</div><!-- .slide-content -->
+			</section>
+
+			<section class="slide">
+				<div class="slide-content">
+					<header class="slide-header">
+						<h3 class="slide-heading"><i lang="en">Lazy loading</i></h3>
+					</header>
+
+					<p>Pour les images, utilisez simplement l’attribut HTML natif <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/img#loading"><code>loading="lazy"</code></a> afin d’éviter un chargement de toutes les images d’un coup.</p>
+				</div><!-- .slide-content -->
+			</section>
+
+			<section class="slide">
+				<div class="slide-content">
+					<header class="slide-header">
+						<h3 class="slide-heading">Bouton dépliant</h3>
+					</header>
+
+					<p>Dans un diaporama, le couple d’éléments HTML natifs <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/details"><code>details</code>/<code>summary</code></a> devrait suffire (pour ajouter une description d’image détaillée, par exemple).</p>
+
+					<details class="slide-details text-small">
+						<summary class="slide-details-summary btn-secondary">Exemple de bouton dépliant</summary>
+
+						<div class="slide-details-content">
+							<p>Ce bouton dépliant a un contenu très intéressant.</p>
+						</div><!-- .slide-details-content -->
+					</details>
+				</div><!-- .slide-content -->
+			</section>
+
+			<section class="slide">
+				<div class="slide-content">
+					<header class="slide-header">
+						<h3 class="slide-heading">Sous-diapositives</h3>
+					</header>
+
+					<p>Il est possible de faire des sections avec des sous-diapositives, comme maintenant. Il suffit d’<strong>imbriquer les balises <code>section</code> et de gérer correctement les niveaux de titres</strong> (section principale avec un <code>h2</code> et sous-sections/sous-diapositives avec un <code>h3</code>).</p>
+
+					<p>Visuellement, cela ne produit pas forcément quelque chose de spécial sauf si vous avez fait un style particulier en CSS mais cela permet surtout d’avoir une <strong>hiérarchie de titres pertinente</strong>.</p>
+				</div><!-- .slide-content -->
+			</section>
+		</section>
+
+		<section class="slide">
+			<div class="slide-content">
+				<header class="slide-header">
+					<h2 class="slide-heading">Thème</h2>
+				</header>
+
+				<p>Un thème par défaut est proposé. Vous pouvez en créer un autre.</p>
+				<p>Des <strong>variables CSS</strong> sont utilisées notamment pour les couleurs, les polices d’écriture, les icônes afin de faciliter la construction d’autres thèmes. Ainsi, un thème peut être réalisé en ne changeant que les valeurs des variables, par exemple.</p>
+			</div><!-- .slide-content -->
+		</section>
+
+		<section class="slide">
+			<div class="slide-content slide-content--last">
+				<header class="slide-header">
+					<h2 class="slide-heading">Merci pour votre curiosité</h2>
+				</header>
+
+				<p>Plus d’informations sont disponibles dans <a href="https://github.com/copsae/opsas">le fichier README.md à la racine du dépôt GitHub</a> où vous devriez avoir trouvé ce fichier !</p>
+			</div><!-- .slide-content -->
+		</section>
+	</main>
+</body>
+</html>

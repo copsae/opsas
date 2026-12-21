@@ -1,0 +1,87 @@
+/**
+ * Opsas - Diaporama accessible en une page défilable (One page scrollable accessible slideshow)
+ *
+ * Thème "Autumn"
+ */
+:root {
+	/* Couleurs de la charte */
+	--color-papaya-whip: #ffefd2;
+	--color-verdun-green: #305B01;
+	--color-wasabi: #A2A62D;
+	--color-winter-hazel: #D1D397;
+	--color-ochre: #CD7027;
+	--color-milano-red: #BE2D05;
+	--color-red-oxide: #641702;
+	--color-white: #fff;
+	--color-black: #000;
+
+	/* Couleurs des fonctionnalités */
+	--body-bg: var(--color-papaya-whip);
+	--body-color: var(--color-verdun-green);
+	--body-color-print: #333; /* Couleur sombre pour une impression sur feuille blanche */
+	--h1-color: var(--color-papaya-whip);
+	--h2-color: var(--color-red-oxide);
+	--h3-color: var(--color-red-oxide);
+	--h4-color: var(--color-red-oxide);
+	--h5-color: var(--color-red-oxide);
+	--h6-color: var(--color-red-oxide);
+	--li-marker-color: var(--color-milano-red);
+	--link-color: var(--color-milano-red);
+	--link-color-hover: var(--color-red-oxide);
+	--figure-bg: var(--color-white);
+	--figcaption-bg: var(--color-winter-hazel);
+	--blockquote-border-left: 0.4rem solid var(--color-ochre);
+	--code-bg: var(--color-white);
+	--code-color: var(--color-red-oxide);
+	--kbd-bg: var(--color-white);
+	--kbd-border-color: var(--color-black);
+	--kbd-color: var(--color-black);
+	--hr-color: var(--color-ochre);
+
+	--details-summary-arrow-bg-image: url("../images/icon-chevron-down.svg");
+	--details-border-color: var(--color-winter-hazel);
+
+	--btn-default-bg: var(--color-milano-red);
+	--btn-default-border-color: var(--color-milano-red);
+	--btn-default-color: var(--color-white);
+	--btn-default-bg-hover: var(--color-red-oxide);
+	--btn-default-border-color-hover: var(--color-red-oxide);
+	--btn-default-color-hover: var(--btn-default-color);
+
+	--btn-secondary-bg: var(--color-verdun-green);
+	--btn-secondary-border-color: var(--color-verdun-green);
+	--btn-secondary-color: var(--color-white);
+	--btn-secondary-bg-hover: var(--color-black);
+	--btn-secondary-border-color-hover: var(--color-black);
+	--btn-secondary-color-hover: var(--btn-secondary-color);
+
+	--btn-presentation-mode-pressed-bg: var(--color-red-oxide);
+	--btn-presentation-mode-pressed-shadow-color: var(--color-milano-red);
+	--btn-presentation-mode-icon-bg-image: url("../images/icon-presentation.svg");
+	--btn-presentation-mode-icon-pressed-bg-image: url("../images/icon-checked-round.svg");
+
+	--anchor-link-icon-bg: var(--color-verdun-green);
+	--anchor-link-icon-bg-image: url("../images/icon-link.svg");
+
+	--slide-number-bg: var(--color-papaya-whip);
+	--slide-number-color: var(--color-verdun-green);
+
+	--slide-border-color: var(--color-wasabi);
+	--slide-first-bg: var(--color-red-oxide);
+	--slide-first-color: var(--color-papaya-whip);
+	--slide-last-bg: var(--color-winter-hazel);
+	--slide-last-color: var(--color-verdun-green);
+	--slide-title-bg: var(--color-milano-red);
+	--slide-title-color: var(--color-papaya-whip);
+
+	/* Polices d'écriture */
+	--font-default: Verdana, Geneva, Tahoma, sans-serif;
+	--font-code: "Courrier New", monospace;
+}
+
+/**
+ * Diapositives
+ */
+.slide-content--first a {
+	color: inherit;
+}

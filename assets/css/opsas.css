@@ -1,0 +1,620 @@
+/**
+ * Opsas - Diaporama accessible en une page défilable (One page scrollable accessible slideshow)
+ *
+ * Styles de base
+ */
+:root {
+	/* Couleurs des fonctionnalités */
+	--body-bg: #eef2f5;
+	--body-color: #333;
+	--body-color-print: #333; /* Couleur sombre pour une impression sur feuille blanche */
+	--h1-color: #000;
+	--h2-color: #005eac;
+	--h3-color: #005eac;
+	--h4-color: #005eac;
+	--h5-color: #005eac;
+	--h6-color: #005eac;
+	--li-marker-color: #0003a3;
+	--link-color: #0003a3;
+	--link-color-hover: #6105ca;
+	--figure-bg: #fff;
+	--figcaption-bg: #cecdcd;
+	--blockquote-border-left: 0.4rem solid #005eac;
+	--code-bg: #fff;
+	--code-color: #650000;
+	--kbd-bg: #fff;
+	--kbd-border-color: #000;
+	--kbd-color: #000;
+	--hr-color: #005eac;
+
+	--details-summary-arrow-bg-image: url("../images/icon-chevron-down.svg");
+	--details-border-color: #cecdcd;
+
+	--btn-default-bg: #0003a3;
+	--btn-default-border-color: #0003a3;
+	--btn-default-color: #fff;
+	--btn-default-bg-hover: #000257;
+	--btn-default-border-color-hover: #000257;
+	--btn-default-color-hover: var(--btn-default-color);
+
+	--btn-secondary-bg: #9e00a3;
+	--btn-secondary-border-color: #9e00a3;
+	--btn-secondary-color: #fff;
+	--btn-secondary-bg-hover: #6f00a3;
+	--btn-secondary-border-color-hover: #6f00a3;
+	--btn-secondary-color-hover: var(--btn-secondary-color);
+
+	--btn-presentation-mode-pressed-bg: #000257;
+	--btn-presentation-mode-pressed-shadow-color: #0003a3;
+	--btn-presentation-mode-icon-bg-image: url("../images/icon-presentation.svg");
+	--btn-presentation-mode-icon-pressed-bg-image: url("../images/icon-checked-round.svg");
+
+	--anchor-link-icon-bg: #333;
+	--anchor-link-icon-bg-image: url("../images/icon-link.svg");
+
+	--slide-number-bg: #dfdfdf;
+	--slide-number-color: #3b3b3b;
+
+	--slide-border-color: #3b3b3b;
+	--slide-first-bg: #C1E4FF;
+	--slide-first-color: #3b3b3b;
+	--slide-last-bg: #C1E4FF;
+	--slide-last-color: #3b3b3b;
+	--slide-title-bg: #005eac;
+	--slide-title-color: #fff;
+
+	/* Polices d'écriture */
+	--font-default: Verdana, Geneva, Tahoma, sans-serif;
+	--font-code: "Courrier New", monospace;
+}
+
+/** ________________________________________________________
+ * Styles génériques
+ */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--body-bg);
+	color: var(--body-color);
+	font-family: var(--font-default);
+	font-size: 1.2em;
+	line-height: 1.5;
+}
+
+@media print {
+	body {
+		background: transparent;
+		color: var(--body-color-print);
+		font-size: 1em;
+	}
+}
+
+@media screen and (min-width: 50em) {
+	body {
+		font-size: 2em;
+	}
+}
+
+h1 {
+	color: var(--h1-color);
+	font-size: 1.6em;
+}
+
+@media screen and (min-width: 50em) {
+	h1 {
+		font-size: 2em;
+	}
+}
+
+h2 {
+	color: var(--h2-color);
+}
+
+h3 {
+	color: var(--h3-color);
+}
+
+h4 {
+	color: var(--h4-color);
+}
+
+h5 {
+	color: var(--h5-color);
+}
+
+h6 {
+	color: var(--h6-color);
+}
+
+a {
+	color: var(--link-color);
+}
+
+a:hover,
+a:focus {
+	color: var(--link-color-hover);
+}
+
+button,
+summary {
+	cursor: pointer;
+}
+
+figure {
+	background-color: var(--figure-bg);
+	margin: 0 0 1rem 0;
+	text-align: center;
+}
+
+figure img {
+	display: block; /* Pour pas avoir de marge blanche entre l'image et la légende */
+	margin-left: auto;
+	margin-right: auto;
+}
+
+figcaption {
+	padding: 0.5rem;
+	background-color: var(--figcaption-bg);
+	font-size: 0.8em;
+	text-align: left;
+}
+
+@media screen and (min-width: 50em) {
+	figcaption {
+		font-size: 0.6em;
+	}
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+li {
+	margin: 0.3em 0;
+}
+
+li::marker {
+	color: var(--li-marker-color);
+	font-weight: bold;
+}
+
+q:lang(fr)::before {
+	content: "« ";
+}
+
+q:lang(fr)::after {
+	content: " »";
+}
+
+blockquote {
+	margin: 0.5em 0 0.5em 1em;
+	padding: 0.3em 1em;
+	border-left: var(--blockquote-border-left);
+	font-style: italic;
+}
+
+blockquote > *:first-child {
+	margin-top: 0;
+}
+
+blockquote > *:last-child {
+	margin-bottom: 0;
+}
+
+cite {
+	font-style: normal;
+}
+
+pre,
+code {
+	font-family: var(--font-code);
+}
+
+code {
+	padding-left: 0.2em;
+	padding-right: 0.2em;
+	background-color: var(--code-bg);
+	color: var(--code-color);
+}
+
+kbd {
+	padding: 0 0.2em;
+	background-color: var(--kbd-bg);
+	border: 0.1rem solid var(--kbd-border-color);
+	border-radius: 0.5rem;
+	color: var(--kbd-color);
+}
+
+hr {
+	width: 50%;
+	margin: 2em auto;
+	color: var(--hr-color);
+}
+
+/**
+ * Classes génériques
+ */
+.text-center {
+	text-align: center;
+}
+
+.text-small {
+	font-size: 0.8em;
+}
+
+@media screen and (min-width: 50em) {
+	.text-small {
+		font-size: 0.7em;
+	}
+}
+
+/**
+ * Masquage accessible
+ *
+ * @link https://www.ffoodd.fr/masquage-accessible-de-pointe/index.html
+ */
+.visually-hidden,
+.visually-hidden-focusable:not(:focus, :focus-within) {
+	border: 0 !important;
+	clip-path: inset(50%) !important;
+	height: 1px !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	width: 1px !important;
+	white-space: nowrap !important;
+}
+
+.visually-hidden:not(caption),
+.visually-hidden-focusable:not(caption):not(:focus, :focus-within){
+	position: absolute !important;
+}
+
+.visually-hidden *,
+.visually-hidden-focusable:not(:focus, :focus-within) * {
+	overflow: hidden !important;
+}
+
+/**
+ * Boutons
+ */
+.btn-default,
+.btn-secondary {
+	display: inline-block;
+	padding: 0.3rem 1rem;
+	font-weight: bold;
+	border-radius: 0.5rem;
+	border-style: solid;
+	border-width: 0.1rem;
+}
+
+.btn-default {
+	background-color: var(--btn-default-bg);
+	border-color: var(--btn-default-border-color);
+	color: var(--btn-default-color);
+}
+
+.btn-default:hover,
+.btn-default:focus {
+	background-color: var(--btn-default-bg-hover);
+	border-color: var(--btn-default-border-color-hover);
+	color: var(--btn-default-color-hover);
+}
+
+.btn-secondary {
+	background-color: var(--btn-secondary-bg);
+	border-color: var(--btn-secondary-border-color);
+	color: var(--btn-secondary-color);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+	background-color: var(--btn-secondary-bg-hover);
+	border-color: var(--btn-secondary-border-color-hover);
+	color: var(--btn-secondary-color-hover);
+}
+
+/** ________________________________________________________
+ * Bouton mode présentation
+ */
+
+/* Le conteneur du bouton */
+.presentation-mode-btn-container {
+	margin: 0;
+	padding: 0.5rem 1rem 1rem;
+	text-align: right;
+}
+
+@media screen and (min-width: 50em) {
+	.presentation-mode-btn-container {
+		padding-left: 4rem;
+		padding-right: 4rem;
+	}
+}
+
+@media print {
+	.presentation-mode-btn-container {
+		display: none;
+	}
+}
+
+/* Bouton mode présentation */
+.btn-presentation-mode {
+	position: relative;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+	font-size: 1rem;
+}
+
+.btn-presentation-mode::before {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-right: 0.5rem;
+	background-image: var(--btn-presentation-mode-icon-bg-image);
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: contain;
+	background-color: transparent;
+	vertical-align: middle;
+	content: "";
+}
+
+.btn-presentation-mode[aria-pressed="true"]::after {
+	position: absolute;
+	right: 0.2rem;
+	top: 0.2rem;
+	width: 0.9rem;
+	height: 0.9rem;
+	background-image: var(--btn-presentation-mode-icon-pressed-bg-image);
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: contain;
+	background-color: transparent;
+	content: "";
+}
+
+.btn-presentation-mode[aria-pressed="true"],
+.btn-presentation-mode[aria-pressed="true"]:hover,
+.btn-presentation-mode[aria-pressed="true"]:focus {
+	background-color: var(--btn-presentation-mode-pressed-bg);
+	box-shadow: 0 0 0 0.2rem inset var(--btn-presentation-mode-pressed-shadow-color);
+}
+
+/** ________________________________________________________
+ * Mode présentation
+ */
+.presentation-mode .slide-content {
+	position: relative;
+	min-height: 100vh;
+	padding-bottom: 4rem;
+}
+
+.presentation-mode .slide-footer {
+	position: absolute;
+	right: 2rem;
+	bottom: 2rem;
+}
+
+/** ________________________________________________________
+ * Les diapo
+ */
+.slide-content {
+	padding: 2rem 1rem;
+	border-top: 0.1rem solid var(--slide-border-color);
+}
+
+@media screen and (min-width: 50em) {
+	.slide-content {
+		padding-left: 4rem;
+		padding-right: 4rem;
+	}
+}
+
+@media print {
+	.slide-content {
+		background: transparent !important;
+	}
+}
+
+.slide-header + * {
+	margin-top: 0;
+}
+
+/**
+ * Variantes de présentation
+ */
+.slide-content--first {
+	background-color: var(--slide-first-bg);
+	color: var(--slide-first-color);
+}
+
+.slide-content--last {
+	background-color: var(--slide-last-bg);
+	color: var(--slide-last-color);
+}
+
+.slide-content--title {
+	background-color: var(--slide-title-bg);
+	color: var(--slide-title-color);
+}
+
+.slide-content--title * {
+	color: inherit;
+}
+
+/** ________________________________________________________
+ * En-tête de diapo
+ */
+.slide-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+@media screen and (min-width: 50em) {
+	.slide-header {
+		flex-wrap: nowrap;
+	}
+}
+
+/**
+ * Lien vers l'ancre
+ */
+.slide-anchor-link-paragraph {
+	margin: 0;
+}
+
+@media print {
+	.slide-anchor-link-paragraph {
+		display: none;
+	}
+}
+
+.slide-anchor-link {
+	display: inline-block;
+}
+
+/* Le lien vers l'ancre occupe tout l'en-tête de diapo pour faciliter la prise en main. */
+.slide-anchor-link::before {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	content: "";
+}
+
+/* L'icône */
+.slide-anchor-link-icon {
+	display: inline-block;
+	width: 1.3em;
+	height: 1.3em;
+	background-color: var(--anchor-link-icon-bg);
+	border-radius: 50%;
+	vertical-align: middle;
+}
+
+.slide-anchor-link-icon::before {
+	display: block;
+	width: 0.8em;
+	height: 0.8em;
+	margin: 0.25em;
+	background-image: var(--anchor-link-icon-bg-image);
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-color: transparent;
+	background-size: contain;
+	content: "";
+}
+
+/** ________________________________________________________
+ * Pied de diapo
+ */
+.slide-footer {
+	margin-top: 1rem;
+	text-align: right;
+	font-size: 0.7em;
+}
+
+.slide-number {
+	display: inline-block;
+	margin: 0;
+	padding: 0.2rem 0.5rem;
+	background-color: var(--slide-number-bg);
+	color: var(--slide-number-color);
+}
+
+/** ________________________________________________________
+ * Contenu des diapo
+ */
+/**
+ * Colonnes
+ */
+@media screen and (min-width: 50em) {
+	.slide-cols {
+		display: flex;
+		gap: 4rem;
+	}
+
+	.slide-col {
+		width: 50%;
+	}
+
+	.slide-cols--left-small .slide-col:first-child,
+	.slide-cols--right-small .slide-col:last-child {
+		width: 30%;
+	}
+
+	.slide-cols--left-small .slide-col:last-child,
+	.slide-cols--right-small .slide-col:first-child {
+		width: 70%;
+	}
+}
+
+.slide-col > *:first-child {
+	margin-top: 0;
+}
+
+/**
+ * Contenu dépliant (details/summary)
+ */
+.slide-details {
+	margin-bottom: 1em;
+}
+
+@media screen and (min-width: 50em) {
+	.slide-details-summary {
+		font-size: 0.8em;
+	}
+}
+
+.slide-details-summary::marker {
+	display: none;
+}
+
+/* Icône chevron */
+.slide-details-summary::after {
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	background-image: var(--details-summary-arrow-bg-image);
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-color: transparent;
+	background-size: contain;
+	margin-left: 0.5em;
+	vertical-align: middle;
+	content: "";
+}
+
+.slide-details[open] .slide-details-summary::after {
+	transform: rotate(180deg);
+}
+
+.slide-details-content {
+	margin: 0.5em 0 0;
+	padding: 0.5em 1em;
+	border: 0.1rem solid var(--details-border-color);
+	text-align: left;
+}
+
+@media screen and (min-width: 50em) {
+	.slide-details-content {
+		font-size: 0.9em;
+	}
+}
+
+.slide-details-content > *:first-child {
+	margin-top: 0;
+}
+
+.slide-details-content > *:last-child {
+	margin-bottom: 0;
+}
