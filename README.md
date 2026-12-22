@@ -80,7 +80,7 @@ Puis, appelez ces fichiers dans votre document HTML. Exemple :
 <!-- Highlight.js -->
 <link rel="stylesheet" href="vendors/highlight-js/css/a11y-light.min.css">
 <script src="vendors/highlight-js/js/highlight.min.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
+<script>hljs.highlightAll();</script>
 ```
 
 ## Thème
