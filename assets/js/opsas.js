@@ -12,13 +12,13 @@ let i18n;
  * Initialisation des fonctions
  */
 if (document.readyState !== "loading") {
+	getJSONTranslations();
+
 	addPresentationModeBtn();
 	activatePresentationMode();
 	slideAccessibleName();
 	slideAnchor();
 	slideNumber();
-
-	getJSONTranslations();
 }
 
 /** ________________________________________________________
@@ -57,7 +57,7 @@ getJSONTranslations().then(translations => {
 	/**
 	 * Ajouter le bouton "Mode présentation"
 	 */
-	function addPresentationModeBtn() {
+	async function addPresentationModeBtn() {
 		/* Création du conteneur du bouton */
 		const buttonContainer = document.createElement('p');
 		buttonContainer.classList.add('presentation-mode-btn-container');
@@ -82,7 +82,7 @@ getJSONTranslations().then(translations => {
 	/**
 	 * Activer le mode présentation
 	 */
-	function activatePresentationMode() {
+	async function activatePresentationMode() {
 		const button = document.querySelector('.btn-presentation-mode');
 
 		button.addEventListener('click', function() {
@@ -97,7 +97,7 @@ getJSONTranslations().then(translations => {
 	/** ________________________________________________________
 	 * Ajout d'un nom accessible aux sections HTML
 	 */
-	function slideAccessibleName() {
+	async function slideAccessibleName() {
 		const slides = document.querySelectorAll('.slide-content');
 
 		for (var i = 0; i < slides.length; i++) {
@@ -121,7 +121,7 @@ getJSONTranslations().then(translations => {
 	/** ________________________________________________________
 	 * Gestion des identifiants et liens vers les ancres de diapo
 	 */
-	function slideAnchor() {
+	async function slideAnchor() {
 		const slides = document.querySelectorAll('.slide-content');
 
 		for (var i = 0; i < slides.length; i++) {
@@ -176,7 +176,7 @@ getJSONTranslations().then(translations => {
 	/** ________________________________________________________
 	 * Numéro de diapo
 	 */
-	function slideNumber() {
+	async function slideNumber() {
 		const slides = document.querySelectorAll('.slide-content');
 		const slidesCount = slides.length;
 
