@@ -1,6 +1,10 @@
 # Opsas - Diaporama accessible en une page défilable, en anglais <i lang="en">One page scrollable accessible slideshow</i> (pour le jour où il sera multilingue)
 
-Ce diaporama simpliste a été conçu dans le but d’être accessible aux personnes handicapées facilement, d’être correctement consultable sur un mobile, et de ne pas avoir à faire une version alternative accessible d’un diaporama.
+Cet outil de diaporama simpliste a été conçu dans le but :
+
+1. d’être accessible aux personnes handicapées facilement ;
+2. d’être correctement consultable sur un mobile ;
+3. et de ne pas avoir à faire une version alternative accessible d’un diaporama.
 
 Créé humainement par Julie Moynat, [Copsaé](https://www.copsae.fr/).
 
@@ -12,7 +16,7 @@ Le fonctionnement est le suivant :
 
 - Il s’agit d’**une page web qu’on fait défiler comme une page web normale : du haut vers le bas.** Il n’y a pas de navigation horizontale avec les flèches gauche/droite du clavier ;
 - Le **bouton « Mode présentation » permet simplement d’afficher les sections (diapositives) au minimum à 100% de la hauteur de l’écran** (idéalement à mettre en plein écran). Ce mode est désactivé par défaut afin de permettre une lecture plus aisée en dehors d’une présentation ;
-- Par conséquent, lorsqu’on crée un diaporama, on peut mettre plus de contenu que la hauteur de l’écran : **c’est à vous de vérifier, selon la taille de votre écran, que ça rentre comme il faut à l’écran**. Et si ça ne rentre pas, ce n’est pas grave : il suffit de faire défiler la page. Rien n’est perdu ;
+- Par conséquent, lorsqu’on crée un diaporama, on peut mettre plus de contenu que la hauteur de l’écran : **c’est à vous de vérifier, selon la taille de votre écran, que ça rentre comme il faut à l’écran**. Et si ça ne rentre pas dans l’écran que vous devez utiliser, rien n’est perdu : il suffit de faire défiler la page ;
 - Le **changement de diapositive se fait donc en faisant défiler la page**. Afin de **bien caler la diapositive à l’écran, un lien vers l’ancre de la diapositive est présent dans l’en-tête de chaque diapositive**. Le titre est rendu cliquable à la souris pour agrandir la zone de clic ;
 - On peut donc **faire facilement un lien vers une diapositive** pour l’envoyer à qui on veut quand le diaporama est mis en ligne ;
 - Ce diaporama s’adapte très facilement à la taille de l’écran puisqu’il fonctionne comme une page web. Il est donc **conçu pour être <i lang="en">responsive</i>**.
@@ -24,16 +28,16 @@ Le fonctionnement est le suivant :
 
 ## Fonctionnalités
 
-### Fonctionnalités construites automatiquement en JS
+### Fonctionnalités automatiques construites en JS
 
-Ce diaporama utilise un peu de JavaScript pour les quelques fonctionnalités disponibles.
+Ce diaporama utilise un peu de JavaScript (JS) pour les quelques fonctionnalités disponibles.
 
 - **Le bouton poussoir « Mode présentation »** est ajouté dynamiquement et son état (pressé ou non) est géré automatiquement ;
-- Chaque diapositive est une **`section` HTML. Un nom accessible** leur est automatiquement attribué. Il ne faut donc pas leur en donner un manuellement ;
+- Chaque diapositive est une **`section` HTML. Un nom accessible** (`aria-labelledby`) leur est automatiquement attribué. Il ne faut donc pas leur en donner un manuellement ;
 - **Chaque diapositive a un identifiant unique attribué automatiquement** afin de pouvoir ajouter, **automatiquement, le lien vers cette ancre dans chaque en-tête de diapositive**, juste après le titre ;
 - Chaque diapositive dispose d’un **numéro rapporté au nombre total de diapositives**. Il est ajouté automatiquement dans un pied de section.
 
-### <i lang="en">Lazy loading</i>
+### Retardement du chargement des images (<i lang="en">Lazy loading</i>)
 
 Un diaporama peut charger beaucoup d’images. Il vaut donc mieux charger les images au fur et à mesure du déroulement de la page. Pour ce faire, utilisez simplement l’attribut HTML natif [`loading="lazy"`](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/img#loading).
 
@@ -65,28 +69,46 @@ Visuellement, cela ne produit pas forcément quelque chose de spécial sauf si v
 
 ### Écrire des extraits de code
 
-Pour écrire des extraits de code et faire en sorte qu’ils soient colorés, vous pouvez ajouter dans un dossier `vendors` :
+Pour écrire des extraits de code et faire en sorte qu’ils soient colorés, vous pouvez ajouter dans un dossier `vendors` à la racine :
 
 - Le script d’[Highlight.js](https://highlightjs.org/) en choisissant les langages dont vous avez besoin ;
-- La [feuille de style accessible réalisée par Eric Bailey](https://github.com/ericwbailey/a11y-syntax-highlighting/tree/main/dist/highlight).
+- Avec la [feuille de style accessible réalisée par Eric Bailey](https://github.com/ericwbailey/a11y-syntax-highlighting/tree/main/dist/highlight).
+
+Puis, appelez ces fichiers dans votre document HTML. Exemple :
+
+```html
+<!-- Highlight.js -->
+<link rel="stylesheet" href="vendors/highlight-js/css/a11y-light.min.css">
+<script src="vendors/highlight-js/js/highlight.min.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+```
 
 ## Thème
 
-Un thème par défaut est proposé. Vous pouvez en créer un autre qui vous convient à partir de cette base dans le répertoire `assets/themes/` :
+Un thème par défaut existe (`assets/css/opsas.css`) et un thème enfant d’exemple est proposé (`assets/themes/autumn/`). Vous pouvez en créer un autre qui vous convient à partir de cette base dans le répertoire `assets/themes/` :
 
 - Ajoutez-y un répertoire au nom de votre thème, puis des sous-répertoires `css`, `fonts`, `images`, selon vos besoins ;
-- Appelez votre fichier CSS dans l’en-tête de votre document HTML, en plus des fichiers CSS initialement fourni.
+- Appelez votre fichier CSS dans l’en-tête de votre document HTML, **en plus des fichiers CSS initialement fournis**. Exemple :
+
+    ```html
+    <link rel="stylesheet" href="assets/css/normalize.css">
+    <link rel="stylesheet" href="assets/css/opsas.css">
+    <link rel="stylesheet" href="assets/themes/autumn/css/autumn.css">
+    ```
 
 Des **variables CSS** sont utilisées notamment pour les couleurs, les polices d’écriture, les icônes afin de faciliter la construction d’autres thèmes. Ainsi, un thème peut être réalisé en ne changeant que les valeurs des variables, par exemple.
+
+Mais vous pouvez bien sûr totalement changer les styles.
 
 ## Classes CSS génériques
 
 - `.text-center` : pour centrer le texte dans les diapositives ;
 - `.text-small` : pour que le texte soit plus petit (par défaut, 80% de sa taille initiale) ;
 - `.visually-hidden` : pour masquer du texte de façon accessible aux lecteurs d’écran (à utiliser que si on maîtrise le sujet) ;
-- `.btn-default` : pour un style de bouton de type « appel à action » (CTA).
+- `.btn-default` : pour un style de bouton de type « appel à action » (CTA) ;
+- `.btn-secondary` : pour un style de bouton CTA secondaire.
 
-## Code de base de diapositives
+## Code de base pour les diapositives
 
 ### Diapositive seule, une colonne
 
@@ -235,8 +257,8 @@ Pour la première diapositive, on utilise un titre de niveau 1 (`h1`).
 </section>
 ```
 
-## Contribution humaine, IA génératives non autorisées
+## Contribution humaine exigée, IA génératives non autorisées
 
 La contribution est ouverte aux êtres humains produisant des tickets, de la documentation ou du code avec leur propre cerveau.
 
-Toute contribution par IA générative sera refusée.
+Toute contribution par IA (« Intelligence Artificielle ») générative sera refusée.

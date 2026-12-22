@@ -2,6 +2,7 @@
  * Opsas - Diaporama accessible en une page défilable (One page accessible slideshow)
  *
  * Scripts
+ * Version : Opsas 1.1
  */
 window.addEventListener('DOMContentLoaded', function (){
 

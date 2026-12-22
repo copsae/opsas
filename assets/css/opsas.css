@@ -2,6 +2,7 @@
  * Opsas - Diaporama accessible en une page défilable (One page scrollable accessible slideshow)
  *
  * Styles de base
+ * Version : Opsas 1.1
  */
 :root {
 	/* Couleurs des fonctionnalités */
@@ -214,6 +215,10 @@ code {
 	font-family: var(--font-code);
 }
 
+pre {
+	white-space: break-spaces;
+}
+
 code {
 	padding-left: 0.2em;
 	padding-right: 0.2em;
@@ -421,7 +426,12 @@ hr {
 	}
 }
 
-.slide-header + * {
+.slide-header + h3,
+.slide-header + h4,
+.slide-header + h5,
+.slide-header + h6,
+.slide-header + ul,
+.slide-header + ol {
 	margin-top: 0;
 }
 
@@ -454,7 +464,7 @@ hr {
 	position: relative;
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0 1rem;
 	flex-wrap: wrap;
 }
 
@@ -558,7 +568,12 @@ hr {
 	}
 }
 
-.slide-col > *:first-child {
+.slide-col > h3:first-child,
+.slide-col > h4:first-child,
+.slide-col > h5:first-child,
+.slide-col > h6:first-child,
+.slide-col > ul:first-child,
+.slide-col > ol:first-child {
 	margin-top: 0;
 }
 
