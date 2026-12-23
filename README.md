@@ -1,4 +1,4 @@
-# Opsas - Diaporama accessible en une page défilable, en anglais <i lang="en">One page scrollable accessible slideshow</i> (pour le jour où il sera multilingue)
+# Opsas - Diaporama accessible en une page défilable, en anglais <i lang="en">One Page Scrollable Accessible Slideshow</i>
 
 Cet outil de diaporama simpliste a été conçu dans le but :
 
@@ -21,10 +21,9 @@ Le fonctionnement est le suivant :
 - On peut donc **faire facilement un lien vers une diapositive** pour l’envoyer à qui on veut quand le diaporama est mis en ligne ;
 - Ce diaporama s’adapte très facilement à la taille de l’écran puisqu’il fonctionne comme une page web. Il est donc **conçu pour être <i lang="en">responsive</i>**.
 
-### Notes importantes
+### Note importante
 
-- Il faut maîtriser le code HTML pour pouvoir faire des diaporamas avec ;
-- Pour l’instant, le diaporama n’est disponible qu’en français car il y a des chaînes de caractères dans le JavaScript. Il faudrait les externaliser dans un fichier séparé pour gérer ensuite le multilingue.
+Il faut maîtriser le code HTML pour pouvoir faire des diaporamas avec.
 
 ## Fonctionnalités
 
@@ -35,7 +34,12 @@ Ce diaporama utilise un peu de JavaScript (JS) pour les quelques fonctionnalité
 - **Le bouton poussoir « Mode présentation »** est ajouté dynamiquement et son état (pressé ou non) est géré automatiquement ;
 - Chaque diapositive est une **`section` HTML. Un nom accessible** (`aria-labelledby`) leur est automatiquement attribué. Il ne faut donc pas leur en donner un manuellement ;
 - **Chaque diapositive a un identifiant unique attribué automatiquement** afin de pouvoir ajouter, **automatiquement, le lien vers cette ancre dans chaque en-tête de diapositive**, juste après le titre ;
-- Chaque diapositive dispose d’un **numéro rapporté au nombre total de diapositives**. Il est ajouté automatiquement dans un pied de section.
+- Chaque diapositive dispose d’un **numéro rapporté au nombre total de diapositives**. Il est ajouté automatiquement dans un pied de section ;
+- **Internationalisation (i18n)/gestion multilingue :** le JS embarque des chaînes de caractères pour construire les différents éléments (bouton, lien, numéros de page).
+    - Les chaînes de caractères ont été externalisées dans des fichiers JSON (répertoire `assets/languages/`) : un par langue, sur deux caractères ;
+    - Le bon fichier de langue est chargé automatiquement en fonction de la langue du document HTML : si on a `<html lang="en">` ou `<html lang="en-GB">` alors le fichier des chaînes en anglais (`en.json`) est chargé ;
+    - Vous pouvez ajouter d’autres langues en vous basant sur les autres fichiers JSON existants ;
+    - Si le diaporama est affiché en local, sans serveur, cela ne fonctionne pas ([contrainte technique](https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CORS/Errors/CORSRequestNotHttp)) : les chaînes en français sont alors affichées par défaut.
 
 ### Retardement du chargement des images (<i lang="en">Lazy loading</i>)
 
