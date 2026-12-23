@@ -1,4 +1,10 @@
-# Opsas - Diaporama accessible en une page défilable (<i lang="en">One page scrollable accessible slideshow</i>) — Historique des changements
+# Opsas - Diaporama accessible en une page défilable (<i lang="en">One Page Scrollable Accessible Slideshow</i>) — Historique des changements
+
+## v1.2 — 23 décembre 2026
+
+Internationalisation (i18n) : ajout de la gestion multilingue pour les chaînes de caractères dans le JavaScript.
+
+Merci à [Eriatolc](https://eldritch.cafe/@Eriatolc@mastodon.xyz) et [Charles de Lacombe](https://eldritch.cafe/@charles@akk.de-lacom.be) pour toute l’aide apportée dans le développement de cette fonctionnalité.
 
 ## v1.1 — 22 décembre 2026
 
