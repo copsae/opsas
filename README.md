@@ -36,10 +36,10 @@ Ce diaporama utilise un peu de JavaScript (JS) pour les quelques fonctionnalité
 - **Chaque diapositive a un identifiant unique attribué automatiquement** afin de pouvoir ajouter, **automatiquement, le lien vers cette ancre dans chaque en-tête de diapositive**, juste après le titre ;
 - Chaque diapositive dispose d’un **numéro rapporté au nombre total de diapositives**. Il est ajouté automatiquement dans un pied de section ;
 - **Internationalisation (i18n)/gestion multilingue :** le JS embarque des chaînes de caractères pour construire les différents éléments (bouton, lien, numéros de page).
-    - Les chaînes de caractères ont été externalisées dans des fichiers JSON (répertoire `assets/languages/`) : un par langue, sur deux caractères ;
-    - Le bon fichier de langue est chargé automatiquement en fonction de la langue du document HTML : si on a `<html lang="en">` ou `<html lang="en-GB">` alors le fichier des chaînes en anglais (`en.json`) est chargé ;
-    - Vous pouvez ajouter d’autres langues en vous basant sur les autres fichiers JSON existants ;
-    - Si le diaporama est affiché en local, sans serveur, cela ne fonctionne pas ([contrainte technique](https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CORS/Errors/CORSRequestNotHttp)) : les chaînes en français sont alors affichées par défaut.
+    - Les **chaînes de caractères ont été externalisées dans des fichiers JSON** (répertoire `assets/languages/`) : un par langue, sur deux caractères ;
+    - Le bon **fichier de langue est chargé automatiquement en fonction de la langue du document HTML** : si on a `<html lang="en">` ou `<html lang="en-GB">` alors le fichier des chaînes en anglais (`en.json`) est chargé ;
+    - Vous pouvez **ajouter d’autres langues** en vous basant sur les autres fichiers JSON existants ;
+    - Si le **diaporama est affiché en local, sans serveur, cela ne fonctionne pas** ([contrainte technique](https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CORS/Errors/CORSRequestNotHttp)) : les chaînes en français sont alors affichées par défaut. Il est possible d’**utiliser [le « Mode local » de Firefox](https://source.firefox.dev/docs/devtools-user/local_mode/index.html) pour simuler un serveur temporaire**.
 
 ### Retardement du chargement des images (<i lang="en">Lazy loading</i>)
 

@@ -24,6 +24,7 @@ if(document.readyState !== "loading") {
  * Récupération des chaînes de caractères via des fichiers de langue en JSON en fonction de la langue du document.
  *
  * Note : ça ne fonctionne que sur un serveur : https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/CORS/Errors/CORSRequestNotHttp
+ * On peut utiliser le mode local de Firefox : https://source.firefox.dev/docs/devtools-user/local_mode/index.html
  */
 async function getJSONTranslations() {
 	/** On récupère les deux premiers caractères de la langue du document (attribut lang sur <html>). */

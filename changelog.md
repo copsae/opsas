@@ -2,7 +2,9 @@
 
 ## v1.2 — 23 décembre 2026
 
-Ajout de la gestion multilingue pour les chaînes de caractères dans le JavaScript.
+Internationalisation (i18n) : ajout de la gestion multilingue pour les chaînes de caractères dans le JavaScript.
+
+Merci à [Eriatolc](https://eldritch.cafe/@Eriatolc@mastodon.xyz) et [Charles de Lacombe](https://eldritch.cafe/@charles@akk.de-lacom.be) pour toute l’aide apportée dans le développement de cette fonctionnalité.
 
 ## v1.1 — 22 décembre 2026
 
